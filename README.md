@@ -151,6 +151,8 @@ data/
   mos2_ripple.npz        11 rigid-ion configurations, synthetic
 examples/
   hBN/ripples/           6 DFT configurations, POSCAR + CONTCAR
+  scripts/mos2.py        the worked MoS2 run, on the synthetic series
+  scripts/new_material.py  a template for your own rippled sheet
 ```
 
 ### Vendored code
