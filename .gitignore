@@ -1,0 +1,60 @@
+# ---------------------------------------------------------------------------
+# VASP output. Large, regenerable from the inputs that ARE tracked, and in
+# POTCAR's case licensed material that must never be redistributed.
+#
+# The DFT data lives on disk next to the code, not in the repository: it is
+# ~14 GB, dominated by CHG (7 GB), CHGCAR (3.8 GB) and AECCAR (1.6 GB). What
+# is tracked is everything needed to *regenerate* it -- the input POSCARs,
+# INCAR, KPOINTS and the manifests -- plus the relaxed CONTCARs, which are
+# the result and are small.
+# ---------------------------------------------------------------------------
+POTCAR
+CHG
+CHGCAR
+CHGCAR_sum
+WAVECAR
+LOCPOT
+AECCAR*
+ELFCAR
+PROCAR
+DOSCAR
+EIGENVAL
+PCDAT
+IBZKPT
+REPORT
+XDATCAR
+OUTCAR
+vaspout.h5
+vasprun.xml
+
+# Queue and driver leftovers
+slurm-*.out
+run_vasp*
+log
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+/build/
+/dist/
+.ipynb_checkpoints/
+
+# Downloaded papers: third-party copyright, not ours to redistribute.
+*.pdf
+
+# Editor leftovers
+*.swp
+*.swo
+*~
+
+# phonopy byproducts, left behind by inspecting a POSCAR in place
+BPOSCAR
+PPOSCAR
+phonopy_symcells.yaml
+phonopy_disp.yaml
+phonopy_params.yaml
+
+# Sphinx output
+/docs/_build/

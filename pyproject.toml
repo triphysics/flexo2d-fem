@@ -1,0 +1,59 @@
+[build-system]
+# 77, not 61: `license = "BSD-3-Clause"` and `license-files` are PEP 639
+# syntax, which older setuptools silently ignores rather than rejects -- a
+# wheel that quietly carries no licence metadata is the failure to avoid.
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyflex2d-fem"
+version = "0.1.0.dev0"
+description = "Continuum plate model for flexoelectricity in 2D sheets: a C1 finite element solver and the spectral solution it is verified against"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=1.20",
+    # The spectral solver matches harmonics symbolically; this is not optional
+    # here the way it is upstream, because the closed form it produces is the
+    # FEM solver's benchmark.
+    "sympy>=1.8",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+keywords = ["flexoelectricity", "finite-element", "2d-materials", "plate-theory"]
+
+# Public on GitHub, NOT on PyPI. There is no index release and none is
+# planned: this repository is cloned, and `pip install -e .` from a clone is
+# the supported route and the only reason this file exists. The classifiers
+# and keywords above describe the repository for anybody who finds it, which
+# is now possible; they do not imply a distribution on an index.
+
+[project.urls]
+Repository = "https://github.com/triphysics/pyFlex2D-fem"
+
+[project.optional-dependencies]
+plotting = ["matplotlib>=3.4"]
+test = ["pytest>=7"]
+
+[project.scripts]
+# The harmonic CLI. Named for what it solves, so that nobody reaches for it
+# expecting the FEM half.
+pyflex2d-harmonic = "pyflex2d_fem.harmonic.cli:main"
+
+[tool.setuptools]
+packages = [
+    "pyflex2d_fem",
+    "pyflex2d_fem.core",
+    "pyflex2d_fem.fem",
+    "pyflex2d_fem.harmonic",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
