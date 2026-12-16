@@ -13,6 +13,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
+authors = [{name = "Tribhuwan Pandey"}]
 dependencies = [
     "numpy>=1.20",
     # The spectral solver matches harmonics symbolically; this is not optional

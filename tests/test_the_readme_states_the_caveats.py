@@ -283,3 +283,61 @@ def test_every_tutorial_the_readme_lists_exists() -> None:
     assert on_disk <= listed, (
         f"tutorials exist that the README never mentions, so nobody will "
         f"find them: {sorted(on_disk - listed)}")
+
+
+def test_the_licence_names_a_real_holder_and_the_metadata_agrees():
+    """The holder was wrong once, and nothing here noticed.
+
+    `LICENSE` was published saying `triphysics` -- a GitHub handle, not a
+    legal person -- while the sibling package's licence named the author.
+    A BSD-3 text whose holder is a handle or a placeholder grants nothing
+    identifiable to anyone, and no test in this repository looked at the
+    file at all, so the two copies drifted silently for two commits.
+
+    Checked here rather than in the sibling repository because a licence
+    is only as good as the copy that ships with the code it licenses.
+    """
+    body = open(os.path.join(HERE, "LICENSE")).read()
+    assert "BSD 3-Clause" in body, (
+        f"LICENSE is not the BSD 3-Clause text that pyproject.toml "
+        f"declares: {body[:120]!r}")
+
+    m = re.search(r"Copyright \(c\) (\d{4}), (.+)", body)
+    assert m, (
+        "LICENSE has no `Copyright (c) <year>, <holder>` line. The clauses "
+        "below it are a template until a holder is named.")
+    holder = m.group(2).strip()
+    assert holder and "<" not in holder, (
+        f"LICENSE names the holder as {holder!r}, which is a placeholder.")
+    assert " " in holder, (
+        f"LICENSE names the holder as {holder!r}, a single token. A handle "
+        f"is not a legal person; the holder has to be identifiable.")
+
+    for clause in ("Redistributions of source code",
+                   "Redistributions in binary form",
+                   "Neither the name of the copyright holder"):
+        assert clause in body, (
+            f"LICENSE is missing the clause beginning {clause!r}, so it is "
+            f"not the 3-clause text it claims to be.")
+
+    try:
+        import tomllib
+    except ModuleNotFoundError:                         # pragma: no cover
+        try:
+            import tomli as tomllib                     # type: ignore
+        except ModuleNotFoundError as exc:
+            raise AssertionError(
+                "cannot read pyproject.toml: no tomllib and no tomli. "
+                "Install tomli rather than leaving this unchecked."
+            ) from exc
+    with open(os.path.join(HERE, "pyproject.toml"), "rb") as fh:
+        proj = tomllib.load(fh)["project"]
+
+    assert proj.get("license") == "BSD-3-Clause", (
+        f"pyproject.toml declares license={proj.get('license')!r} where "
+        f"LICENSE is the BSD 3-Clause text. One of them is wrong.")
+    names = [a.get("name") for a in proj.get("authors", [])]
+    assert holder in names, (
+        f"LICENSE names {holder!r} as the copyright holder and "
+        f"pyproject.toml declares authors {names}. A reader takes the "
+        f"first and an index takes the second.")
