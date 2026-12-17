@@ -4,13 +4,13 @@ A symmetry-adapted harmonic ansatz is fitted to a series of rippled
 configurations and a coefficient tensor read off the fit. Because the ripple
 wavelength is set by the supercell rather than by the fit, every ansatz is
 *linear* in its unknowns: one exact least-squares solve, no initial guess and
-no convergence failure. :mod:`~pyflex2d_fem.harmonic.modes` then matches
+no convergence failure. :mod:`~flexo2d_fem.harmonic.modes` then matches
 harmonics **symbolically** and returns a closed form for each coefficient.
 
 This is a spectral/Galerkin method on one global Fourier basis, not finite
 elements: there is no mesh, no shape function and no element assembly. That
 is exactly what makes it useful here. A closed-form solution to the same
-boundary-value problem :mod:`pyflex2d_fem.fem` discretises is the benchmark
+boundary-value problem :mod:`flexo2d_fem.fem` discretises is the benchmark
 an FEM implementation has to be verified against, and
 ``tests/test_fem_matches_the_closed_form.py`` is that comparison.
 
@@ -39,11 +39,14 @@ them before they quote a number:
 
 3. **Its charge model is not the observable.** Every coefficient here comes
    from assigning point charges to atoms. For h-BN that route gives
-   +0.273 nV.m where the true flexovoltage is -0.2009 -- *wrong sign* -- and
-   it matches neither the clamped-ion (-0.0381) nor the lattice-mediated
-   (-0.1628) term of the standard decomposition. ``flexo2d.density`` is what
-   replaced it: the potential step across a nanotube wall, with no charges
-   assigned to anything.
+   +0.273 nV.m where the true flexovoltage is -0.2262 -- *wrong sign* -- and
+   it matches neither the clamped-ion (-0.0502) nor the lattice-mediated
+   (-0.1760) term of the standard decomposition. Those are the **GGA** values,
+   from Table 5 of the Supplemental Material of Springolo, Royo & Stengel,
+   PRL 127, 216801 (2021); the main text's Table I is LDA (-0.2009, -0.0381,
+   -0.1628) and stood here until 2026-12-16, a 32 % difference for h-BN.
+   ``flexo2d.density`` is what replaced this route: the potential step across
+   a nanotube wall, with no charges assigned to anything.
 
 If you want the in-plane block, follow Springolo, Royo & Stengel, *In-Plane
 Flexoelectricity in Two-Dimensional Crystals*, PRL **131**, 236203 (2023),
@@ -54,12 +57,12 @@ What it does
 ------------
 Fit a set of rippled configurations to a symmetry-adapted harmonic ansatz and
 read a full coefficient tensor off the fit: ``f3131``, ``e331``, ``f1111``,
-``e111``. :mod:`~pyflex2d_fem.harmonic.pipeline` is the entry point
-(:class:`FlexoCalculation`), :mod:`~pyflex2d_fem.harmonic.modes` holds the
+``e111``. :mod:`~flexo2d_fem.harmonic.pipeline` is the entry point
+(:class:`FlexoCalculation`), :mod:`~flexo2d_fem.harmonic.modes` holds the
 deformation modes and their symmetry relations, and
-:mod:`~pyflex2d_fem.harmonic.report` formats the result.
+:mod:`~flexo2d_fem.harmonic.report` formats the result.
 
-Run it from a clone with ``python -m pyflex2d_fem.harmonic``; see
+Run it from a clone with ``python -m flexo2d_fem.harmonic``; see
 ``tutorials/02-hbn-ripples.md`` for a worked example on data that ships with
 this repository.
 

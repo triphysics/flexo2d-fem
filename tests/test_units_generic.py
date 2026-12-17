@@ -15,7 +15,7 @@ from conftest import square_sheet
 
 # ------------------------------------------------------------------- fitting
 def test_ansatz_rejects_nonlinear_parameters():
-    from pyflex2d_fem.harmonic import Ansatz
+    from flexo2d_fem.harmonic import Ansatz
 
     x, a = sp.symbols("x a")
     with pytest.raises(ValueError, match="not linear"):
@@ -23,7 +23,7 @@ def test_ansatz_rejects_nonlinear_parameters():
 
 
 def test_ansatz_rejects_parameter_free_term():
-    from pyflex2d_fem.harmonic import Ansatz
+    from flexo2d_fem.harmonic import Ansatz
 
     x, a = sp.symbols("x a")
     with pytest.raises(ValueError, match="parameter-free term"):
@@ -31,8 +31,8 @@ def test_ansatz_rejects_parameter_free_term():
 
 
 def test_linear_fit_recovers_exact_parameters():
-    from pyflex2d_fem.harmonic import Ansatz, fit_linear
-    from pyflex2d_fem.harmonic.modes import K, X
+    from flexo2d_fem.harmonic import Ansatz, fit_linear
+    from flexo2d_fem.harmonic.modes import K, X
 
     a, b = sp.symbols("a b")
     ansatz = Ansatz(a * sp.sin(K * X) + b * sp.cos(K * X), (a, b), X)
@@ -47,8 +47,8 @@ def test_linear_fit_recovers_exact_parameters():
 
 
 def test_linear_fit_needs_enough_points():
-    from pyflex2d_fem.harmonic import Ansatz, fit_linear
-    from pyflex2d_fem.harmonic.modes import K, X
+    from flexo2d_fem.harmonic import Ansatz, fit_linear
+    from flexo2d_fem.harmonic.modes import K, X
 
     a, b = sp.symbols("a b")
     ansatz = Ansatz(a * sp.sin(K * X) + b * sp.cos(K * X), (a, b), X)
@@ -58,8 +58,8 @@ def test_linear_fit_needs_enough_points():
 
 # --------------------------------------------------------------------- modes
 def test_mode_detects_an_unexcited_coefficient():
-    from pyflex2d_fem.harmonic import Ansatz, DeformationMode, Relation
-    from pyflex2d_fem.harmonic.modes import K, X
+    from flexo2d_fem.harmonic import Ansatz, DeformationMode, Relation
+    from flexo2d_fem.harmonic.modes import K, X
 
     U0, dzc, f = sp.symbols("U0 dzc f", real=True)
     disp = {"Uz": Ansatz(U0 * sp.cos(K * X), (U0,), X)}
@@ -74,8 +74,8 @@ def test_mode_detects_an_unexcited_coefficient():
 
 
 def test_mode_rejects_a_nonperiodic_relation():
-    from pyflex2d_fem.harmonic import Ansatz, DeformationMode, Relation
-    from pyflex2d_fem.harmonic.modes import K, X
+    from flexo2d_fem.harmonic import Ansatz, DeformationMode, Relation
+    from flexo2d_fem.harmonic.modes import K, X
 
     U0, dzc, f = sp.symbols("U0 dzc f", real=True)
     disp = {"Uz": Ansatz(U0 * X, (U0,), X)}
@@ -88,7 +88,7 @@ def test_mode_rejects_a_nonperiodic_relation():
 
 
 def test_mode_can_switch_off_a_block():
-    from pyflex2d_fem.harmonic import sinusoidal_bending
+    from flexo2d_fem.harmonic import sinusoidal_bending
 
     only_z = sinusoidal_bending(in_plane=False)
     assert set(only_z.solve()) == {"f3131", "e331"}
@@ -100,7 +100,7 @@ def test_mode_can_switch_off_a_block():
 
 def test_mode_records_over_determination_as_a_check():
     """The uniform term is kept as a cross-check, never as the estimator."""
-    from pyflex2d_fem.harmonic import sinusoidal_bending
+    from flexo2d_fem.harmonic import sinusoidal_bending
 
     for free_phase in (True, False):
         det = sinusoidal_bending(free_phase=free_phase).solve()["e111"]
@@ -116,7 +116,7 @@ def test_mode_records_over_determination_as_a_check():
 
 # ------------------------------------------------------------- extrapolation
 def test_extrapolation_recovers_a_known_polynomial():
-    from pyflex2d_fem.harmonic import extrapolate
+    from flexo2d_fem.harmonic import extrapolate
 
     amp = np.arange(1.0, 9.0)
     vals = 3.0 - 0.5 * amp + 0.25 * amp**2
@@ -127,7 +127,7 @@ def test_extrapolation_recovers_a_known_polynomial():
 
 
 def test_extrapolation_degrades_gracefully():
-    from pyflex2d_fem.harmonic import extrapolate
+    from flexo2d_fem.harmonic import extrapolate
 
     amp = np.array([1.0, 2.0])
     ex = extrapolate("c", amp, np.array([1.0, 2.0]), degree=2)
@@ -141,7 +141,7 @@ def test_extrapolation_degrades_gracefully():
 
 
 def test_resolvable_mask_drops_small_denominators():
-    from pyflex2d_fem.harmonic import resolvable_mask
+    from flexo2d_fem.harmonic import resolvable_mask
 
     vals = np.array([1.0, 1.0, 1.0, 1.0])
     den = np.array([1e-6, 0.01, 0.5, 1.0])
@@ -150,7 +150,7 @@ def test_resolvable_mask_drops_small_denominators():
 
 
 def test_resolvable_mask_uses_signal_to_noise():
-    from pyflex2d_fem.harmonic import resolvable_mask
+    from flexo2d_fem.harmonic import resolvable_mask
 
     vals = np.ones(3)
     den = np.array([1.0, 1.0, 1.0])
@@ -160,7 +160,7 @@ def test_resolvable_mask_uses_signal_to_noise():
 
 
 def test_long_extrapolation_is_flagged():
-    from pyflex2d_fem.harmonic import extrapolate
+    from flexo2d_fem.harmonic import extrapolate
 
     amp = np.arange(11.0)
     vals = np.where(amp >= 4, 1.0 + 0.01 * amp, np.nan)
@@ -172,7 +172,7 @@ def test_long_extrapolation_is_flagged():
 
 
 def test_short_extrapolation_is_not_flagged():
-    from pyflex2d_fem.harmonic import extrapolate
+    from flexo2d_fem.harmonic import extrapolate
 
     amp = np.arange(1.0, 11.0)
     ex = extrapolate("c", amp, 1.0 + 0.01 * amp, degree=2)

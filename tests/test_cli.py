@@ -9,7 +9,7 @@ from conftest import DATA
 
 
 def test_cli_runs_on_the_dataset(tmp_path, capsys):
-    from pyflex2d_fem.harmonic.cli import main
+    from flexo2d_fem.harmonic.cli import main
 
     if not os.path.exists(DATA):
         pytest.skip("dataset missing")
@@ -35,7 +35,7 @@ def test_cli_runs_on_the_dataset(tmp_path, capsys):
 
 
 def test_cli_lists_shells(capsys):
-    from pyflex2d_fem.harmonic.cli import main
+    from flexo2d_fem.harmonic.cli import main
 
     if not os.path.exists(DATA):
         pytest.skip("dataset missing")
@@ -50,7 +50,7 @@ def test_cli_lists_shells(capsys):
 
 
 def test_cli_requires_charges(capsys):
-    from pyflex2d_fem.harmonic.cli import main
+    from flexo2d_fem.harmonic.cli import main
 
     if not os.path.exists(DATA):
         pytest.skip("dataset missing")
@@ -59,7 +59,7 @@ def test_cli_requires_charges(capsys):
 
 
 def test_cli_rejects_bad_charge_syntax(capsys):
-    from pyflex2d_fem.harmonic.cli import main
+    from flexo2d_fem.harmonic.cli import main
 
     if not os.path.exists(DATA):
         pytest.skip("dataset missing")
@@ -68,7 +68,7 @@ def test_cli_rejects_bad_charge_syntax(capsys):
 
 
 def test_cli_charge_set_and_no_in_plane(capsys):
-    from pyflex2d_fem.harmonic.cli import main
+    from flexo2d_fem.harmonic.cli import main
 
     if not os.path.exists(DATA):
         pytest.skip("dataset missing")

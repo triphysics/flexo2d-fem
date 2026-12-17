@@ -1,7 +1,7 @@
 """End-to-end round trips on a synthetic material with planted coefficients.
 
 A two-species sheet is built so that its cluster dipole and displacement
-fields are exactly the ansatz of :func:`~pyflex2d_fem.harmonic.modes.sinusoidal_bending`, with
+fields are exactly the ansatz of :func:`~flexo2d_fem.harmonic.modes.sinusoidal_bending`, with
 chosen values of ``f3131``, ``e331``, ``f1111`` and ``e111``. The pipeline then
 has to return those numbers. Nothing about MoS2 is involved, so this is the
 test that the package really is material-agnostic.
@@ -42,7 +42,7 @@ F1111, E111 = -0.0125, 0.00052
 
 def build_series(*, in_plane: bool):
     """Synthetic series; `in_plane` switches the U_x displacement on."""
-    from pyflex2d_fem.core.structure import ConfigSeries, Structure
+    from flexo2d_fem.core.structure import ConfigSeries, Structure
 
     lx = N_CELL * A_SPACING
     k = 2.0 * np.pi / lx
@@ -96,9 +96,9 @@ def build_series(*, in_plane: bool):
 
 
 def run(series):
-    from pyflex2d_fem.core.charges import FixedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.harmonic import FlexoCalculation
+    from flexo2d_fem.core.charges import FixedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.harmonic import FlexoCalculation
 
     return FlexoCalculation(
         series,
@@ -189,9 +189,9 @@ def test_free_phase_removes_most_of_the_per_configuration_bias(full):
     tens of percent -- up to a factor of several for ``e111``; under the
     phase-free one they are within a few percent.
     """
-    from pyflex2d_fem.core.charges import FixedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.harmonic import FlexoCalculation, sinusoidal_bending
+    from flexo2d_fem.core.charges import FixedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.harmonic import FlexoCalculation, sinusoidal_bending
 
     result, _ = full
     series, _ = build_series(in_plane=True)
@@ -244,7 +244,7 @@ def test_intensive_conversion_divides_by_cluster_area(full):
 
 
 def test_report_and_csv_run(full):
-    from pyflex2d_fem.harmonic import coefficient_table
+    from flexo2d_fem.harmonic import coefficient_table
 
     result, _ = full
     text = result.report()

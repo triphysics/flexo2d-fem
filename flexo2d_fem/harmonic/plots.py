@@ -1,8 +1,8 @@
-"""Figures for a :class:`~pyflex2d_fem.harmonic.FlexoResult`.
+"""Figures for a :class:`~flexo2d_fem.harmonic.FlexoResult`.
 
 These four panels draw the output of the harmonic ripple-fitting pipeline,
-which is superseded -- see :mod:`pyflex2d_fem.harmonic`. They live here rather than
-in :mod:`~pyflex2d_fem.harmonic.plots` so that the main plotting module has no dependency
+which is superseded -- see :mod:`flexo2d_fem.harmonic`. They live here rather than
+in :mod:`~flexo2d_fem.harmonic.plots` so that the main plotting module has no dependency
 on the attic, and they keep their ``ax=`` argument so they can be dropped
 into a larger figure.
 """
@@ -23,7 +23,7 @@ __all__ = ["plot_profiles", "plot_coefficient", "plot_fit_quality",
 
 # ----------------------------------------------------------------------------
 # The per-result panels. These predate the rest of the module (they were
-# ``flexo2d.plotting``) and keep their ``ax=`` argument, so they can be
+# ``flexo2d_fem.core.plotting``) and keep their ``ax=`` argument, so they can be
 # dropped into a larger figure; what changed is that they now draw in the
 # same palette as everything else.
 # ----------------------------------------------------------------------------
@@ -35,7 +35,7 @@ def plot_profiles(result, ansatz_key: str, configs=None, ax=None,
     Parameters
     ----------
     result
-        A :class:`~pyflex2d_fem.harmonic.FlexoResult`.
+        A :class:`~flexo2d_fem.harmonic.FlexoResult`.
     ansatz_key
         ``"Uz"``, ``"Ux"``, ``"Pz"`` or ``"Px"``.
     configs
@@ -144,7 +144,8 @@ def summary_figure(result, path: str | None = None, theme="light"):
     for j, name in enumerate(names):
         plot_coefficient(result, name, ax=fig.add_subplot(gs[2, j]),
                          theme=theme)
-    fig.suptitle(result.series_name or "flexo2d", fontsize=13, color=t.text)
+    fig.suptitle(result.series_name or "flexo2d_fem", fontsize=13,
+                 color=t.text)
     finish(fig)
     if path:
         fig.savefig(path, dpi=150, bbox_inches="tight",

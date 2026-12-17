@@ -2,8 +2,8 @@
 
 ``independent_coefficients`` below is written from scratch -- explicit loops
 over sublattices, none of this package's code -- so agreement is a real cross-check of
-:mod:`~pyflex2d_fem.core.clusters`, :mod:`~pyflex2d_fem.core.fields`, :mod:`~pyflex2d_fem.harmonic.fitting` and
-:mod:`~pyflex2d_fem.harmonic.modes` rather than a tautology.
+:mod:`~flexo2d_fem.core.clusters`, :mod:`~flexo2d_fem.core.fields`, :mod:`~flexo2d_fem.harmonic.fitting` and
+:mod:`~flexo2d_fem.harmonic.modes` rather than a tautology.
 
 The MoS2 ripple dataset in ``data/`` is the reference case throughout.
 """
@@ -67,9 +67,9 @@ def independent_coefficients(series):
 
 def test_matches_independent_implementation(mos2):
     """Cross-check the phase-locked mode against a from-scratch implementation."""
-    from pyflex2d_fem.core.charges import FixedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.harmonic import FlexoCalculation, sinusoidal_bending
+    from flexo2d_fem.core.charges import FixedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.harmonic import FlexoCalculation, sinusoidal_bending
 
     series, _ = mos2
     locked = FlexoCalculation(
@@ -91,7 +91,7 @@ def test_closed_forms_match_hand_derivation():
     """The phase-locked solve must reproduce the closed forms derived by hand."""
     import sympy as sp
 
-    from pyflex2d_fem.harmonic import sinusoidal_bending
+    from flexo2d_fem.harmonic import sinusoidal_bending
 
     def sym(expr, name):
         """The symbol called `name` inside `expr`, with its own assumptions."""
@@ -169,10 +169,10 @@ def test_raw_bader_charges_are_noisier_than_the_rigid_ion_model():
     """
     import warnings
 
-    from pyflex2d_fem.core.charges import FixedCharges, TabulatedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.core.io import read_npz
-    from pyflex2d_fem.harmonic import FlexoCalculation
+    from flexo2d_fem.core.charges import FixedCharges, TabulatedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.core.io import read_npz
+    from flexo2d_fem.harmonic import FlexoCalculation
 
     series, table = read_npz(DATA)
     assert table is not None
@@ -204,9 +204,9 @@ def test_raw_bader_charges_are_noisier_than_the_rigid_ion_model():
 
 
 def test_non_neutral_clusters_warn_but_stay_well_defined(mos2):
-    from pyflex2d_fem.core.charges import TabulatedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.harmonic import FlexoCalculation
+    from flexo2d_fem.core.charges import TabulatedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.harmonic import FlexoCalculation
 
     series, table = mos2
     calc = FlexoCalculation(
@@ -227,9 +227,9 @@ def test_non_neutral_clusters_warn_but_stay_well_defined(mos2):
 
 def test_free_phase_agrees_with_the_locked_form_on_this_data(mos2):
     """The MoS2 ripple is phase-aligned, so both modes must agree here."""
-    from pyflex2d_fem.core.charges import FixedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.harmonic import FlexoCalculation, sinusoidal_bending
+    from flexo2d_fem.core.charges import FixedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.harmonic import FlexoCalculation, sinusoidal_bending
 
     series, _ = mos2
     out = {}
@@ -254,9 +254,9 @@ def test_extrapolation_stability_across_degree(mos2):
     transverse coefficient is determined by configurations that reach down to
     the smallest ripple, the in-plane one is not.
     """
-    from pyflex2d_fem.core.charges import FixedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.harmonic import FlexoCalculation
+    from flexo2d_fem.core.charges import FixedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.harmonic import FlexoCalculation
 
     series, _ = mos2
     out = {}

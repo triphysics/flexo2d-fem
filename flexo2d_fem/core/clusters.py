@@ -98,7 +98,7 @@ class NeighbourShell:
         you want overlapping units.
     require_neutral
         Tolerance for the net charge of a cluster. Checked by
-        :func:`~pyflex2d_fem.harmonic.fields.dipole_field`, not here.
+        :func:`~flexo2d_fem.harmonic.fields.dipole_field`, not here.
     """
 
     center_species: Sequence[str] | str
@@ -428,7 +428,7 @@ def frames_from_normals(normals: np.ndarray) -> np.ndarray:
     vector back. The first two columns are an arbitrary pair spanning the
     tangent plane: any choice gives the same answer for a tensor whose in-plane
     part is isotropic, which is the only case
-    :class:`flexo2d.charges.BornCharges` accepts.
+    :class:`flexo2d_fem.core.charges.BornCharges` accepts.
     """
     n = np.asarray(normals, dtype=float)
     n = n / np.linalg.norm(n, axis=1)[:, None]

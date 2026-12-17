@@ -9,13 +9,13 @@ are not implemented and are not claimed anywhere in this package.
 
 What is here
 ------------
-:mod:`~pyflex2d_fem.fem.element`
+:mod:`~flexo2d_fem.fem.element`
     Shape functions and element matrices. Cubic Hermite for ``w`` (``C1``,
     nodal DOF ``(w, dw/dx)``), linear Lagrange for ``P``.
-:mod:`~pyflex2d_fem.fem.assemble`
-    :class:`~pyflex2d_fem.fem.assemble.PeriodicMesh` and global assembly,
+:mod:`~flexo2d_fem.fem.assemble`
+    :class:`~flexo2d_fem.fem.assemble.PeriodicMesh` and global assembly,
     with both ``w`` and ``dw/dx`` tied across the cell seam.
-:mod:`~pyflex2d_fem.fem.solve`
+:mod:`~flexo2d_fem.fem.solve`
     The solves, and the closed-form solutions they are verified against.
 
 Why Hermite and not ordinary elements
@@ -30,7 +30,7 @@ Fernandez-Mendez & Arias, CMAME **354** (2019).
 
 Verification
 ------------
-The companion :mod:`pyflex2d_fem.harmonic` solves the same boundary-value
+The companion :mod:`flexo2d_fem.harmonic` solves the same boundary-value
 problem on a global Fourier basis and returns a *closed form*. That closed
 form is the benchmark here, which is the standard way to establish that an
 element implementation is right:

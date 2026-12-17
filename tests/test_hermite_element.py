@@ -12,7 +12,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from pyflex2d_fem.fem import element as el
+from flexo2d_fem.fem import element as el
 
 
 @pytest.mark.parametrize("h", [0.1, 1.0, 7.3])

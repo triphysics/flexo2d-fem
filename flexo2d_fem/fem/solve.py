@@ -30,7 +30,7 @@ Two solves are offered, and the first is the one that matters:
 
 Matching the harmonic convention
 --------------------------------
-:func:`~pyflex2d_fem.harmonic.modes.sinusoidal_bending` writes the
+:func:`~flexo2d_fem.harmonic.modes.sinusoidal_bending` writes the
 constitutive law as ``P_z = f3131 * d(u_zx)/dx`` with ``u_zx = (1/2) dU_z/dx``,
 i.e. ``P_z = (f3131/2) w''`` with no ``P^2`` term at all. The functional above
 reduces to exactly that when ``a = 1`` and ``c = 0``. So **the comparison
@@ -134,7 +134,7 @@ def analytic_polarization_amplitude(amplitude: float, wavevector: float, *,
     .. math::  P_0 = \\frac{-f A k^2}{2 (a + c k^2)} .
 
     At ``c = 0`` and ``a = 1`` this is ``-(f/2) A k^2``, which is exactly
-    :func:`~pyflex2d_fem.harmonic.modes.sinusoidal_bending`'s closed form --
+    :func:`~flexo2d_fem.harmonic.modes.sinusoidal_bending`'s closed form --
     the identity the FEM solver is verified against. The ``c > 0`` case is a
     second, independent benchmark: the response is screened by
     ``1 / (1 + (c/a) k^2)``, a different function of the mesh-independent

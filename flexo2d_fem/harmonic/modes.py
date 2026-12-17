@@ -368,7 +368,7 @@ def dimension_of(expr: sp.Expr) -> tuple[int, int]:
         except KeyError as exc:
             raise KeyError(
                 f"no dimension registered for fitted parameter {sym!r}; add it "
-                "to flexo2d.units.SYMBOL_DIMENSIONS"
+                "to flexo2d_fem.core.units.SYMBOL_DIMENSIONS"
             ) from exc
         sub[sym] = length**le * charge**qe
     powers = sp.Poly(sp.simplify(expr.subs(sub) * sp.Symbol("_c")),

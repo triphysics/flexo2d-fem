@@ -53,8 +53,15 @@ this, and it should be on.
 
 Every number here comes from assigning point charges to atoms and summing
 dipoles. For h-BN that gives **+0.273 nV·m**. The true flexovoltage is
-**−0.2009 nV·m**. The sign is wrong, and it matches neither half of the
-standard decomposition (clamped-ion −0.0381, lattice-mediated −0.1628).
+**−0.2262 nV·m**. The sign is wrong, and it matches neither half of the
+standard decomposition (clamped-ion −0.0502, lattice-mediated −0.1760).
+
+Those reference values are **GGA — Table 5 of the Supplemental Material** of
+Springolo, Royo & Stengel, PRL **127**, 216801 (2021). The main text's
+Table I is LDA (−0.2009, −0.0381, −0.1628) and this page quoted it until
+2026-12-16; for h-BN the two tables differ by 32 %. `flexo2d` measures
+−0.2219 / −0.0498 / −0.1721 in PBE. The sign disagreement holds against all
+three sets.
 
 A point-charge dipole is not the electrostatic observable. The observable is
 the potential step itself.
@@ -78,7 +85,7 @@ matches harmonics in sympy and returns a closed form; `fitting.py` does one
 linear least-squares solve. There is no initial guess and nothing to
 converge.
 
-That makes it the right benchmark for the FEM solver in `pyflex2d_fem.fem`,
+That makes it the right benchmark for the FEM solver in `flexo2d_fem.fem`,
 which discretises the same problem and must reproduce the closed form. This
 is the method of manufactured solutions, and it is how FEM codes are
 verified. See `04-fem-verification.md`.

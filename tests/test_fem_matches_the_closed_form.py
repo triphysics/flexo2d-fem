@@ -1,13 +1,13 @@
 """The verification that justifies shipping both solvers in one package.
 
-:mod:`pyflex2d_fem.harmonic` solves the flexoelectric beam problem on a global
-Fourier basis and returns a *closed form*. :mod:`pyflex2d_fem.fem` discretises
+:mod:`flexo2d_fem.harmonic` solves the flexoelectric beam problem on a global
+Fourier basis and returns a *closed form*. :mod:`flexo2d_fem.fem` discretises
 the same problem into C1 elements and solves it numerically. The closed form
 is therefore an exact answer to compare the element implementation against,
 which is the standard way an FEM code is established as correct.
 
 The comparison is run at ``a = 1, c = 0``, where the functional in
-:mod:`~pyflex2d_fem.fem.solve` reduces exactly to the harmonic solver's
+:mod:`~flexo2d_fem.fem.solve` reduces exactly to the harmonic solver's
 constitutive law ``P_z = (f3131/2) w''``. That is a statement about matching
 two conventions, not a claim about any sheet's inverse susceptibility.
 """
@@ -17,7 +17,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from pyflex2d_fem.fem import (PeriodicMesh, analytic_polarization_amplitude,
+from flexo2d_fem.fem import (PeriodicMesh, analytic_polarization_amplitude,
                               polarization_for_prescribed_w,
                               prescribe_cosine)
 

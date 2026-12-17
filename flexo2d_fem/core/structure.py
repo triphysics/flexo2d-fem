@@ -30,7 +30,7 @@ class Structure:
         Free-form identifier, carried through into results.
     atom_masses
         Optional per-atom masses in u, overriding the lookup in
-        :data:`flexo2d.species.ATOMIC_MASSES`. Use it for model species, for
+        :data:`flexo2d_fem.core.species.ATOMIC_MASSES`. Use it for model species, for
         isotopes, or for any symbol not in the table.
     """
 

@@ -15,7 +15,7 @@ DATA = os.path.join(
 @pytest.fixture(scope="session")
 def mos2():
     """The MoS2 ripple series and its Bader charge table."""
-    from pyflex2d_fem.core.io import read_npz
+    from flexo2d_fem.core.io import read_npz
 
     if not os.path.exists(DATA):
         pytest.skip(f"dataset missing: {DATA}")
@@ -24,9 +24,9 @@ def mos2():
 
 @pytest.fixture(scope="session")
 def mos2_result(mos2):
-    from pyflex2d_fem.core.charges import FixedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.harmonic import FlexoCalculation
+    from flexo2d_fem.core.charges import FixedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.harmonic import FlexoCalculation
 
     series, _ = mos2
     return FlexoCalculation(
@@ -38,7 +38,7 @@ def mos2_result(mos2):
 
 def square_sheet(n=6, a=0.25, charge=1.0):
     """A toy two-species square sheet, for cluster/charge tests."""
-    from pyflex2d_fem.core.structure import Structure
+    from flexo2d_fem.core.structure import Structure
 
     species, pos = [], []
     for i in range(n):

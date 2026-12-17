@@ -17,7 +17,7 @@ import types
 import numpy as np
 import pytest
 
-from pyflex2d_fem.fem import (PeriodicMesh, assemble_system, hermite, hermite_d1,
+from flexo2d_fem.fem import (PeriodicMesh, assemble_system, hermite, hermite_d1,
                               hermite_d2, polarization_for_prescribed_w,
                               prescribe_cosine)
 
@@ -136,21 +136,21 @@ def test_a_nodal_valued_array_is_refused_rather_than_broadcast():
 
 
 def test_importing_assemble_by_name_cannot_silently_give_a_module():
-    """``pyflex2d_fem.fem.assemble`` is a module; the function is
+    """``flexo2d_fem.fem.assemble`` is a module; the function is
     ``assemble_system``.
 
     This is a real trap and it has already cost one test. ``from
-    pyflex2d_fem.fem import assemble`` *succeeds* -- it binds the submodule --
+    flexo2d_fem.fem import assemble`` *succeeds* -- it binds the submodule --
     so a stale import after the rename raised ``NameError`` at the call site
     rather than ``ImportError`` at the top of the file, and the test that was
     supposed to guard the seam failed for an unrelated reason while reporting
     the same red. The names are pinned here so the distinction is deliberate
     rather than incidental.
     """
-    from pyflex2d_fem import fem
+    from flexo2d_fem import fem
 
     assert isinstance(getattr(fem, "assemble"), types.ModuleType), (
-        "pyflex2d_fem.fem.assemble is no longer the submodule. If the "
+        "flexo2d_fem.fem.assemble is no longer the submodule. If the "
         "function was renamed back, a stale `from ... import assemble` will "
         "bind silently again")
     assert callable(fem.assemble_system), (
@@ -159,5 +159,5 @@ def test_importing_assemble_by_name_cannot_silently_give_a_module():
         "is not also a module")
     assert "assemble_system" in fem.__all__ and "assemble" not in fem.__all__, (
         f"fem.__all__ is {sorted(fem.__all__)}: it must export the function "
-        f"and not the bare module name, or `from pyflex2d_fem.fem import *` "
+        f"and not the bare module name, or `from flexo2d_fem.fem import *` "
         f"reintroduces the shadow")

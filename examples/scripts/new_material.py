@@ -18,10 +18,10 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from pyflex2d_fem.core.charges import FixedCharges, TabulatedCharges, neutralize
-from pyflex2d_fem.core.clusters import NeighbourShell
-from pyflex2d_fem.core.io import read_extxyz_series, read_npz, read_poscar_series
-from pyflex2d_fem.harmonic import FlexoCalculation, sinusoidal_bending
+from flexo2d_fem.core.charges import FixedCharges, TabulatedCharges, neutralize
+from flexo2d_fem.core.clusters import NeighbourShell
+from flexo2d_fem.core.io import read_extxyz_series, read_npz, read_poscar_series
+from flexo2d_fem.harmonic import FlexoCalculation, sinusoidal_bending
 
 # --------------------------------------------------------------------- CONFIG
 #: Element that sits at the centre of one local dipole unit (the metal in a
@@ -67,7 +67,7 @@ def load_series():
         "No input found. Put your rippled structures next to this script as\n"
         "  POSCAR_00.vasp, POSCAR_01.vasp, ...     (VASP), or\n"
         "  ripples.xyz                             (extended XYZ), or\n"
-        "  my_material.npz                         (pyflex2d-fem native),\n"
+        "  my_material.npz                         (flexo2d-fem native),\n"
         "then edit the CONFIG block at the top of this file."
     )
 

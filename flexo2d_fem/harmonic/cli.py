@@ -1,4 +1,4 @@
-"""Command-line entry point: ``python -m pyflex2d_fem.harmonic``."""
+"""Command-line entry point: ``python -m flexo2d_fem.harmonic``."""
 
 from __future__ import annotations
 
@@ -11,12 +11,12 @@ import numpy as np
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="pyflex2d-fem-harmonic",
+        prog="flexo2d-fem-harmonic",
         description="Flexoelectric coefficients of a 2D material from a "
                     "series of rippled supercells.",
     )
     src = p.add_mutually_exclusive_group(required=True)
-    src.add_argument("--npz", help="native dataset written by pyflex2d_fem.core.io.write_npz")
+    src.add_argument("--npz", help="native dataset written by flexo2d_fem.core.io.write_npz")
     src.add_argument("--poscar", nargs="+",
                      help="one POSCAR/CONTCAR per amplitude, flat one first")
     src.add_argument("--extxyz", help="extended-XYZ trajectory, one frame per amplitude")
@@ -29,7 +29,7 @@ def build_parser() -> argparse.ArgumentParser:
                    help="bond cutoff in nm (default: %(default)s)")
     p.add_argument("--charge", action="append", default=[], metavar="EL=Q",
                    help="fixed charge per element, repeatable (e.g. --charge Mo=1.083)")
-    p.add_argument("--charge-set", help="named set from pyflex2d_fem.core.species.REFERENCE_CHARGE_SETS")
+    p.add_argument("--charge-set", help="named set from flexo2d_fem.core.species.REFERENCE_CHARGE_SETS")
     p.add_argument("--use-file-charges", action="store_true",
                    help="use the per-atom charges stored in the input file")
     p.add_argument("--axis", type=int, default=0, help="ripple direction (default: x)")

@@ -1,14 +1,14 @@
-# Pyflex2D-FEM
+# flexo2d-fem
 
 A 1D continuum-plate solver for flexoelectricity in 2D materials, shipped
 with the closed-form spectral solution it is verified against.
 
 Two halves, with different jobs:
 
-* **`pyflex2d_fem.fem`** — a periodic Euler–Bernoulli/Kirchhoff beam with
+* **`flexo2d_fem.fem`** — a periodic Euler–Bernoulli/Kirchhoff beam with
   cubic Hermite C¹ elements, coupled to a polarization field. This is the
   part the package is *for*.
-* **`pyflex2d_fem.harmonic`** — a sympy harmonic ansatz that solves the same
+* **`flexo2d_fem.harmonic`** — a sympy harmonic ansatz that solves the same
   boundary-value problem in closed form. It is the **analytic benchmark** the
   FEM half is verified against, and it is a **retired** route to a physical
   coefficient. Read the next section before quoting any number it prints.
@@ -42,9 +42,18 @@ here rather than in a changelog because anybody who runs it needs them
 
 3. **Its charge model is not the observable.** Every coefficient here comes
    from assigning point charges to atoms. For h-BN that route gives
-   **+0.273 nV·m where the true flexovoltage is −0.2009** — *wrong sign* —
-   and it matches neither the clamped-ion (−0.0381) nor the lattice-mediated
-   (−0.1628) term of the standard decomposition.
+   **+0.273 nV·m where the true flexovoltage is −0.2262** — *wrong sign* —
+   and it matches neither the clamped-ion (−0.0502) nor the lattice-mediated
+   (−0.1760) term of the standard decomposition.
+
+   Those three reference values are **GGA, from Table 5 of the Supplemental
+   Material** of Springolo, Royo & Stengel, PRL **127**, 216801 (2021) — not
+   the main text's Table I, which is LDA (−0.2009, −0.0381, −0.1628) and was
+   quoted here until 2026-12-16. The distinction is worth up to 32 % for
+   h-BN and is the kind of misquote that survives because it looks right.
+   `flexo2d`'s own DFT, which is PBE, measures −0.2219 / −0.0498 / −0.1721
+   on the relaxed sheet. The sign disagreement above holds against every one
+   of those sets; only the magnitudes were from the wrong table.
 
 For the in-plane block, follow Springolo, Royo & Stengel, *In-Plane
 Flexoelectricity in Two-Dimensional Crystals*, PRL **131**, 236203 (2023),
@@ -101,8 +110,8 @@ contrast between them.
 ## Install and run
 
 ```sh
-git clone git@github.com:triphysics/pyFlex2D-fem.git
-cd pyFlex2D-fem
+git clone git@github.com:triphysics/flexo2d-fem.git
+cd flexo2d-fem
 pip install -e .
 pytest tests -q
 ```
@@ -110,7 +119,7 @@ pytest tests -q
 The worked example, on data that ships with the repository:
 
 ```sh
-python -m pyflex2d_fem.harmonic \
+python -m flexo2d_fem.harmonic \
     --poscar examples/hBN/ripples/0{0,1,2,3,4,5}.vasp/CONTCAR \
     --center B --charge B=3 --charge N=-3 --no-in-plane
 ```
@@ -138,15 +147,28 @@ with the shipped data.
 | `tutorials/03-why-mos2-is-not-here.md` | the ripple collapse, measured, and why tubes replaced it |
 | `tutorials/04-fem-verification.md` | the FEM solver against the closed form |
 
+## Reference
+
+Behind the tutorials, in [`docs/`](docs/index.md):
+
+| | |
+|---|---|
+| `docs/harmonic-derivation.md` | the ansatz, the closed forms, the pipeline, units, the sign convention |
+| `docs/another-material.md` | pointing the harmonic route at a new material; the three extension points |
+| `docs/ripple-vs-tube.md` | the harmonic fit against a nanotube fit on the same charge model |
+
+These three moved over from `flexo2d` with the code they describe. Nothing in
+them overrides the caveats above.
+
 ---
 
 ## Layout
 
 ```
-pyflex2d_fem/
+flexo2d_fem/
   harmonic/   the retired spectral solver -- and the FEM benchmark
   fem/        element.py, assemble.py, solve.py
-  core/       vendored from flexo2d (see below)
+  core/       vendored from the upstream flexo2d package (see below)
 data/
   mos2_ripple.npz        11 rigid-ion configurations, synthetic
 examples/
@@ -157,13 +179,13 @@ examples/
 
 ### Vendored code
 
-`pyflex2d_fem/core/` is **a copy**, not a dependency. It was taken from the
+`flexo2d_fem/core/` is **a copy**, not a dependency. It was taken from the
 `flexo2d` repository at commit `10d25f6` (2026-12-09), with `from ..x`
 rewritten to `from ..core.x` and nine private plotting helpers promoted to
 public names. All eight files were clean at that commit, so a future diff is
 exact:
 
-| file in `core/` | from `flexo2d/` | blob at `10d25f6` |
+| file in `core/` | from upstream `flexo2d/` | blob at `10d25f6` |
 |---|---|---|
 | `structure.py` | `structure.py` | `6979991` |
 | `species.py` | `species.py` | `079a20f` |
@@ -217,6 +239,6 @@ license:
   Nothing in `examples/` is a POTCAR, `.gitignore` excludes the name, and the
   data here was copied by explicit filename rather than by globbing a
   directory, precisely so one could not arrive by accident.
-* **The vendored code in `pyflex2d_fem/core/`** is a copy of `flexo2d`, by the
+* **The vendored code in `flexo2d_fem/core/`** is a copy of `flexo2d`, by the
   same author. If that package is ever released under different terms, this
   copy's terms are the ones stated here.

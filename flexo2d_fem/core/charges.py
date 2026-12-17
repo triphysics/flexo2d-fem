@@ -138,7 +138,7 @@ class BornCharges:
         ``Z*_lab = Z_parallel (I - n n^T) + Z_perp n n^T``
 
     with ``n`` measured from the geometry by
-    :func:`flexo2d.clusters.local_normals`. The normals are recomputed for
+    :func:`flexo2d_fem.core.clusters.local_normals`. The normals are recomputed for
     every configuration, so a series of ripples of increasing amplitude is
     handled without any input beyond the flat-cell tensors.
 
@@ -159,7 +159,7 @@ class BornCharges:
         acoustic sum rule -- do not skip that, or the dipole of a cluster will
         depend on where its origin is placed.
     normal_species
-        Passed to :func:`~flexo2d.clusters.local_normals`: the element whose
+        Passed to :func:`~flexo2d_fem.core.clusters.local_normals`: the element whose
         sublattice defines the mid-surface. Needed for a multilayer such as
         MoS2 (use ``"Mo"``); leave as ``None`` for a single-plane sheet such
         as h-BN. If the normals come out unreliable you get a warning telling
@@ -231,7 +231,7 @@ class BornCharges:
 
         No geometry enters: this is a species lookup. The rotation into the lab
         frame is applied one cluster at a time by
-        :func:`~pyflex2d_fem.harmonic.fields.cluster_dipole`, using the frame from
+        :func:`~flexo2d_fem.harmonic.fields.cluster_dipole`, using the frame from
         :meth:`normals`, because the tensor has to be transported in a frame
         common to the whole cluster.
 
@@ -265,7 +265,7 @@ class BornCharges:
 
         The third crystal axis of the flat cell is the sheet normal, so this is
         where that axis has rotated to. Measured from the geometry by
-        :func:`flexo2d.clusters.local_normals` with this model's settings.
+        :func:`flexo2d_fem.core.clusters.local_normals` with this model's settings.
         """
         return local_normals(structure, self.normal_cutoff,
                              reference_species=self.normal_species)
@@ -356,7 +356,7 @@ def fourier_smooth(profile: np.ndarray, n_harmonics: int = 3) -> np.ndarray:
 
 
 def charges_from_reference_set(name: str) -> FixedCharges:
-    """A :class:`FixedCharges` model from :data:`pyflex2d_fem.core.species.REFERENCE_CHARGE_SETS`."""
+    """A :class:`FixedCharges` model from :data:`flexo2d_fem.core.species.REFERENCE_CHARGE_SETS`."""
     from .species import REFERENCE_CHARGE_SETS
 
     try:

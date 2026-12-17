@@ -6,7 +6,7 @@ For every configuration this builds, one value per cluster:
 * the cluster **centroid** ``r`` (nm, mass-weighted by default),
 
 then the **displacement field** ``U = r - r_reference``. Those are exactly the
-quantities the constitutive model in :mod:`~pyflex2d_fem.harmonic.modes` is fitted to.
+quantities the constitutive model in :mod:`~flexo2d_fem.harmonic.modes` is fitted to.
 """
 
 from __future__ import annotations
@@ -101,15 +101,15 @@ def cluster_dipole(structure: Structure, cluster: Cluster,
 
     `charges` is either ``(n_atoms,)`` scalar charges or ``(n_atoms, 3, 3)``
     Born effective charge tensors in the crystal frame (see
-    :class:`flexo2d.charges.BornCharges`). In the tensor case the contraction
+    :class:`flexo2d_fem.core.charges.BornCharges`). In the tensor case the contraction
     is ``p_i = sum_a Z*_a,ij d_a,j``, which reduces to the scalar form when
     ``Z* = q I``.
 
     `frame` rotates the tensors into the lab: an orthonormal ``(3, 3)`` whose
     columns are the crystal axes in lab coordinates, as
-    :func:`flexo2d.clusters.frames_from_normals` builds from the local sheet
+    :func:`flexo2d_fem.core.clusters.frames_from_normals` builds from the local sheet
     normal. One frame is used for the whole cluster -- see
-    :meth:`flexo2d.charges.BornCharges.charge_tensors` for why a per-atom frame
+    :meth:`flexo2d_fem.core.charges.BornCharges.charge_tensors` for why a per-atom frame
     is not merely less accurate but qualitatively wrong. Ignored for scalar
     charges, where it would do nothing.
 
@@ -263,7 +263,7 @@ def build_fields(
                 message + "with dipole_origin='cell' the dipole is then "
                 "origin-dependent and the result is meaningless. Use "
                 "dipole_origin='centroid', or neutralise the charges with "
-                "flexo2d.charges.neutralize."
+                "flexo2d_fem.core.charges.neutralize."
             )
         warnings.warn(
             message + "their dipoles are taken about each cluster's own "

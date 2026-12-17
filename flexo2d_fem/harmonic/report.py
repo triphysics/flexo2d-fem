@@ -1,4 +1,4 @@
-"""Plain-text reporting of a :class:`~pyflex2d_fem.harmonic.FlexoResult`."""
+"""Plain-text reporting of a :class:`~flexo2d_fem.harmonic.FlexoResult`."""
 
 from __future__ import annotations
 

@@ -31,7 +31,7 @@ def mass(symbol: str) -> float:
     except KeyError as exc:
         raise KeyError(
             f"no mass for element {symbol!r}; add it to "
-            "flexo2d.species.ATOMIC_MASSES"
+            "flexo2d_fem.core.species.ATOMIC_MASSES"
         ) from exc
 
 
@@ -43,7 +43,7 @@ def masses(symbols) -> list[float]:
 #: Charge sets used in the literature for a few 2D materials, in units of e.
 #: These are *starting points* -- for quantitative work supply charges from
 #: your own Bader/DDEC/Born-charge analysis via
-#: :class:`flexo2d.charges.TabulatedCharges`.
+#: :class:`flexo2d_fem.core.charges.TabulatedCharges`.
 REFERENCE_CHARGE_SETS = {
     # Sheet-averaged Bader charges of monolayer MoS2.
     "MoS2-bader": {"Mo": 1.083, "S": -0.5415},

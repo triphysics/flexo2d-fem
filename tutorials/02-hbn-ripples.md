@@ -40,7 +40,7 @@ pipeline reads none of them. It assigns point charges to atoms.
 ## Run it
 
 ```sh
-python -m pyflex2d_fem.harmonic \
+python -m flexo2d_fem.harmonic \
     --poscar examples/hBN/ripples/0{0,1,2,3,4,5}.vasp/CONTCAR \
     --center B --charge B=3 --charge N=-3 --no-in-plane
 ```

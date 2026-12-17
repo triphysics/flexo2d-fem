@@ -1,14 +1,14 @@
-"""Pyflex2D-FEM: a continuum plate model for flexoelectricity in 2D sheets.
+"""flexo2d-fem: a continuum plate model for flexoelectricity in 2D sheets.
 
 Two solvers for the same boundary-value problem, which is the point of the
 package:
 
-:mod:`pyflex2d_fem.harmonic`
+:mod:`flexo2d_fem.harmonic`
     A **spectral** solver. One global Fourier basis, a linear least-squares
     fit of the rippled configurations, and a *symbolic* match of harmonics
     that returns closed-form expressions for the coefficients. No mesh.
 
-:mod:`pyflex2d_fem.fem`
+:mod:`flexo2d_fem.fem`
     A **finite element** solver. Cubic Hermite C1 beam elements on a periodic
     1D mesh, assembled into the coupled displacement-polarization system and
     solved numerically.

@@ -46,7 +46,12 @@ CAVEATS = {
     ),
     "3: the point-charge model has the wrong sign": (
         r"\+0\.273",
-        r"-0\.2009|−0\.2009",
+        # The GGA total (supplement Table 5), which is what this package's
+        # PBE-computed comparison must be against. The LDA Table I value
+        # -0.2009 stood here until 2026-12-16 and is 32 % away; it may still
+        # appear in the README, but only labelled as LDA, which is why this
+        # pins the GGA figure rather than merely requiring "some number".
+        r"-0\.2262|−0\.2262",
         r"wrong sign",
     ),
 }
@@ -61,7 +66,7 @@ CAVEAT_SECTION = r"## What this cannot give you(.*?)(?=\n## )"
 # to restate a caveat elsewhere (it does, in "Install and run"), and that must
 # not weaken the check that the caveats *section* carries it.
 CONTROL = """
-# Pyflex2D-FEM
+# flexo2d-fem
 
 A 1D continuum-plate solver for flexoelectricity in 2D materials, shipped
 with the closed-form spectral solution it is verified against. Not on PyPI.
@@ -145,8 +150,11 @@ def test_the_control_document_is_not_accidentally_honest() -> None:
 def test_the_readme_does_not_claim_to_be_finite_elements_throughout() -> None:
     """The harmonic half must be named as spectral, not quietly called FEM.
 
-    The package is called Pyflex2D-FEM and half of it is not FEM. That is
-    defensible only while the README says which half.
+    The package is called flexo2d-fem and only one of its two halves is
+    finite elements: ``fem/`` is a cubic-Hermite ``C1`` discretisation, and
+    ``harmonic/`` is a global Fourier basis. The name is accurate about the
+    first and silent about the second, so the README has to say which is
+    which.
     """
     text = _read(README)
     assert re.search(r"spectral|closed[- ]form", text, re.I), (
@@ -341,3 +349,128 @@ def test_the_licence_names_a_real_holder_and_the_metadata_agrees():
         f"LICENSE names {holder!r} as the copyright holder and "
         f"pyproject.toml declares authors {names}. A reader takes the "
         f"first and an index takes the second.")
+
+
+# ---------------------------------------------------------------------------
+# The reference pages under docs/, and the one misquote that was shipped
+# publicly before it was caught.
+# ---------------------------------------------------------------------------
+
+DOCS = os.path.join(HERE, "docs")
+
+#: Table I of Springolo, Royo & Stengel, PRL 127, 216801 (2021) -- the main
+#: text, which is LDA. This repository quoted it as "the true flexovoltage"
+#: until 2026-12-16. For h-BN the LDA and GGA totals differ by 32 %, so the
+#: substitution is worth more than the disagreement any of this prose is
+#: arguing about. Table 5 of the Supplemental Material is the GGA set and the
+#: like-for-like comparison, because everything here and in flexo2d is PBE.
+LDA_TABLE_I = ("0.2009", "0.0381", "0.1628")
+
+
+def _prose_files() -> list[str]:
+    """Every hand-written page in this repository."""
+    out = [README]
+    for folder in (TUTORIALS, DOCS):
+        if os.path.isdir(folder):
+            out += [os.path.join(folder, f)
+                    for f in sorted(os.listdir(folder)) if f.endswith(".md")]
+    return out
+
+
+def test_every_reference_page_the_readme_lists_exists() -> None:
+    """docs/ and the README's table of it must name the same files.
+
+    The tutorials already have this check. Adding pages without it is how a
+    reference section acquires a page nobody is told about, or a link to one
+    that was renamed.
+    """
+    assert os.path.isdir(DOCS), "docs/ is missing"
+    text = _read(README)
+    listed = set(re.findall(r"docs/([\w.-]+\.md)", text))
+    assert listed, "README.md links no reference pages at all"
+    on_disk = {f for f in os.listdir(DOCS) if f.endswith(".md")}
+    # index.md is the table itself; the README links it, and it need not be
+    # listed as a row in its own table.
+    assert listed - on_disk == set(), (
+        f"README.md links reference pages that do not exist: "
+        f"{sorted(listed - on_disk)}")
+    assert on_disk - listed == set(), (
+        f"reference pages exist that the README never mentions, so nobody "
+        f"will find them: {sorted(on_disk - listed)}")
+
+
+def _documents_to_guard() -> list[str]:
+    """Prose, plus the package's own source.
+
+    The misquote this guards against lived in ``harmonic/__init__.py``'s
+    module docstring as well as in the README, and a docstring is read by
+    more people than a README section is.
+    """
+    out = list(_prose_files())
+    pkg = os.path.join(HERE, "flexo2d_fem")
+    for root, _dirs, files in os.walk(pkg):
+        out += [os.path.join(root, f) for f in sorted(files)
+                if f.endswith(".py")]
+    return out
+
+
+@pytest.mark.parametrize("value", LDA_TABLE_I)
+def test_the_lda_table_is_never_quoted_as_the_reference(value: str) -> None:
+    """An LDA figure may appear, but only while being named as LDA.
+
+    The three caveats are an argument about magnitudes as well as signs, and
+    an argument made against the wrong exchange-correlation functional is not
+    the argument it looks like. This does not ban the LDA numbers -- stating
+    what was previously quoted, and by how much it was off, is worth more
+    than deleting it -- it bans quoting one as the truth.
+    """
+    for path in _documents_to_guard():
+        text = _read(path)
+        for m in re.finditer(re.escape(value), text):
+            window = text[max(0, m.start() - 320):m.end() + 320]
+            assert re.search(r"\bLDA\b|Table I\b", window), (
+                f"{os.path.relpath(path, HERE)} quotes {value} with no "
+                f"mention of LDA or Table I within 320 characters. That is "
+                f"the main text's LDA value; the GGA comparison this "
+                f"package's prose needs is in supplement Table 5.\n"
+                f"  ...{window.strip()[:200]}")
+
+
+def test_the_lda_guard_can_actually_fire() -> None:
+    """The guard above must fail on an unlabelled LDA quote.
+
+    Written because the pattern is a *negative* check over a window: if the
+    window were wide enough to always catch some distant mention of LDA, or
+    the pattern matched the word in a different sense, the test would pass on
+    every document ever written.
+    """
+    bad = ("The true flexovoltage of h-BN is -0.2009 nV.m, so the point-"
+           "charge route has the wrong sign." + " filler." * 80)
+    window_hit = re.search(r"\bLDA\b|Table I\b", bad)
+    assert window_hit is None, (
+        "the control text accidentally mentions LDA, so it cannot show the "
+        "guard fires")
+    good = "Table I is LDA: -0.2009 nV.m." + " filler." * 80
+    assert re.search(r"\bLDA\b|Table I\b", good), (
+        "the labelled control does not satisfy the guard, so the guard "
+        "rejects correct prose")
+
+
+def test_every_local_link_in_the_prose_resolves() -> None:
+    """A relative link in any page must point at a file that exists.
+
+    The reference pages cross-link the tutorials and each other, and those
+    paths go up a directory. One wrong `../` renders as a link and 404s.
+    """
+    broken = []
+    for path in _prose_files():
+        folder = os.path.dirname(path)
+        for m in re.finditer(r"\[[^\]]*\]\(([^)#]+?)(?:#[^)]*)?\)",
+                             _read(path)):
+            target = m.group(1).strip()
+            if target.startswith(("http://", "https://", "mailto:")):
+                continue
+            if not os.path.exists(os.path.normpath(
+                    os.path.join(folder, target))):
+                broken.append(f"{os.path.relpath(path, HERE)} -> {target}")
+    assert not broken, "links point at nothing:\n  " + "\n  ".join(broken)

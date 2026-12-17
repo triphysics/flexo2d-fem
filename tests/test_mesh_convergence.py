@@ -30,7 +30,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from pyflex2d_fem.fem import (PeriodicMesh, analytic_polarization_amplitude,
+from flexo2d_fem.fem import (PeriodicMesh, analytic_polarization_amplitude,
                               hermite, hermite_d2,
                               polarization_for_prescribed_w, prescribe_cosine)
 

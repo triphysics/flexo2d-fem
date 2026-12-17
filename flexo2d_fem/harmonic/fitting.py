@@ -1,7 +1,7 @@
 """Fitting profiles to an ansatz that is linear in its parameters.
 
 The ripple wavelength is set by the supercell, not by the fit, so every ansatz
-in :mod:`~pyflex2d_fem.harmonic.modes` is *linear* in its unknowns. That makes the fit an
+in :mod:`~flexo2d_fem.harmonic.modes` is *linear* in its unknowns. That makes the fit an
 ordinary linear least-squares problem: one exact solve, no initial guesses and
 no convergence failures.
 """
@@ -40,7 +40,7 @@ class Ansatz:
             if sp.simplify(sp.diff(self.expression, p, 2)) != 0:
                 raise ValueError(
                     f"ansatz {self.expression} is not linear in {p}; "
-                    "flexo2d fits linear-in-parameter models only"
+                    "flexo2d_fem fits linear-in-parameter models only"
                 )
         const = self.expression
         for p in self.parameters:

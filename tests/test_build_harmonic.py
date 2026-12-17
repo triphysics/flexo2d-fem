@@ -20,10 +20,10 @@ def test_ripple_series_reproduces_the_dft_cell_lengths(mos2):
     generator should land on the same cell lengths. What is left over is the
     genuine membrane relaxation DFT adds, and it is small.
     """
-    from pyflex2d_fem.core.charges import FixedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.core.build import ripple_series
-    from pyflex2d_fem.harmonic import FlexoCalculation
+    from flexo2d_fem.core.charges import FixedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.core.build import ripple_series
+    from flexo2d_fem.harmonic import FlexoCalculation
 
     series, _ = mos2
     result = FlexoCalculation(
@@ -43,10 +43,10 @@ def test_ripple_series_reproduces_the_dft_cell_lengths(mos2):
 # -------------------------------------------------------------- phase-free
 def test_free_phase_mode_is_phase_invariant(mos2):
     """Sliding the ripple across the lattice must not move the answer."""
-    from pyflex2d_fem.core.charges import FixedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.core.build import ripple_series
-    from pyflex2d_fem.harmonic import FlexoCalculation
+    from flexo2d_fem.core.charges import FixedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.core.build import ripple_series
+    from flexo2d_fem.harmonic import FlexoCalculation
 
     series, _ = mos2
     amps = np.array([0.0, 0.05, 0.10, 0.15, 0.20])
@@ -67,10 +67,10 @@ def test_free_phase_mode_is_phase_invariant(mos2):
 
 def test_phase_locked_mode_breaks_off_phase(mos2):
     """Why free_phase is the default: the locked ansatz cannot fit a shifted ripple."""
-    from pyflex2d_fem.core.charges import FixedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.core.build import ripple_series
-    from pyflex2d_fem.harmonic import FlexoCalculation, sinusoidal_bending
+    from flexo2d_fem.core.charges import FixedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.core.build import ripple_series
+    from flexo2d_fem.harmonic import FlexoCalculation, sinusoidal_bending
 
     series, _ = mos2
     gen = ripple_series(series[0], [0.0, 0.05, 0.10, 0.15], phase=np.pi / 2)
@@ -91,10 +91,10 @@ def test_rigid_ion_bending_gives_a_smaller_coefficient(mos2):
     geometric part of the response. The DFT-relaxed series adds internal
     relaxation on top, and it is a sizeable, steady fraction.
     """
-    from pyflex2d_fem.core.charges import FixedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.core.build import ripple_series
-    from pyflex2d_fem.harmonic import FlexoCalculation
+    from flexo2d_fem.core.charges import FixedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.core.build import ripple_series
+    from flexo2d_fem.harmonic import FlexoCalculation
 
     series, _ = mos2
     charges = FixedCharges({"Mo": 1.083, "S": -0.5415})
@@ -122,10 +122,10 @@ def test_e331_is_nonzero_even_for_an_ideal_ripple(mos2):
     confirming it measures the method's error floor rather than a material
     property. See TODO.md P0.
     """
-    from pyflex2d_fem.core.charges import FixedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.core.build import ripple_series
-    from pyflex2d_fem.harmonic import FlexoCalculation
+    from flexo2d_fem.core.charges import FixedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.core.build import ripple_series
+    from flexo2d_fem.harmonic import FlexoCalculation
 
     series, _ = mos2
     res = FlexoCalculation(
@@ -139,11 +139,11 @@ def test_e331_is_nonzero_even_for_an_ideal_ripple(mos2):
 
 def test_generated_series_runs_end_to_end(tmp_path, mos2):
     """Generate -> write -> read -> analyse, the whole loop."""
-    from pyflex2d_fem.core.charges import FixedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.core.io import read_poscar_series, write_poscar_series
-    from pyflex2d_fem.core.build import ripple_series
-    from pyflex2d_fem.harmonic import FlexoCalculation
+    from flexo2d_fem.core.charges import FixedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.core.io import read_poscar_series, write_poscar_series
+    from flexo2d_fem.core.build import ripple_series
+    from flexo2d_fem.harmonic import FlexoCalculation
 
     series, _ = mos2
     gen = ripple_series(series[0], [0.0, 0.06, 0.12, 0.18], name="generated")
@@ -162,10 +162,10 @@ def test_generated_series_runs_end_to_end(tmp_path, mos2):
 
 def test_centring_is_a_pure_translation_and_cancels(mos2):
     """The shift is the same constant at every amplitude, so no coefficient moves."""
-    from pyflex2d_fem.core.charges import FixedCharges
-    from pyflex2d_fem.core.clusters import NeighbourShell
-    from pyflex2d_fem.core.build import ripple_series
-    from pyflex2d_fem.harmonic import FlexoCalculation
+    from flexo2d_fem.core.charges import FixedCharges
+    from flexo2d_fem.core.clusters import NeighbourShell
+    from flexo2d_fem.core.build import ripple_series
+    from flexo2d_fem.harmonic import FlexoCalculation
 
     series, _ = mos2
     amps = [0.0, 0.05, 0.10, 0.15, 0.20]

@@ -6,7 +6,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pyflex2d-fem"
+name = "flexo2d-fem"
 version = "0.1.0.dev0"
 description = "Continuum plate model for flexoelectricity in 2D sheets: a C1 finite element solver and the spectral solution it is verified against"
 readme = "README.md"
@@ -24,7 +24,10 @@ dependencies = [
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: BSD License",
+    # No `License ::` classifier: PEP 639 superseded them, and setuptools 77+
+    # *errors* when one appears beside the `license = "BSD-3-Clause"` string
+    # above, which made `pip install -e .` -- the README's own instruction --
+    # fail outright. The licence is declared once, in that string.
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Physics",
 ]
@@ -37,7 +40,7 @@ keywords = ["flexoelectricity", "finite-element", "2d-materials", "plate-theory"
 # is now possible; they do not imply a distribution on an index.
 
 [project.urls]
-Repository = "https://github.com/triphysics/pyFlex2D-fem"
+Repository = "https://github.com/triphysics/flexo2d-fem"
 
 [project.optional-dependencies]
 plotting = ["matplotlib>=3.4"]
@@ -46,14 +49,14 @@ test = ["pytest>=7"]
 [project.scripts]
 # The harmonic CLI. Named for what it solves, so that nobody reaches for it
 # expecting the FEM half.
-pyflex2d-harmonic = "pyflex2d_fem.harmonic.cli:main"
+flexo2d-fem-harmonic = "flexo2d_fem.harmonic.cli:main"
 
 [tool.setuptools]
 packages = [
-    "pyflex2d_fem",
-    "pyflex2d_fem.core",
-    "pyflex2d_fem.fem",
-    "pyflex2d_fem.harmonic",
+    "flexo2d_fem",
+    "flexo2d_fem.core",
+    "flexo2d_fem.fem",
+    "flexo2d_fem.harmonic",
 ]
 
 [tool.pytest.ini_options]

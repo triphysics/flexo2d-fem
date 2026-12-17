@@ -80,12 +80,12 @@ class FlexoCalculation:
     series
         Deformation series; configuration ``reference_index`` is the flat one.
     charge_model
-        Per-atom charges (see :mod:`~pyflex2d_fem.core.charges`).
+        Per-atom charges (see :mod:`~flexo2d_fem.core.charges`).
     cluster_scheme
-        Local dipole units (see :mod:`~pyflex2d_fem.core.clusters`).
+        Local dipole units (see :mod:`~flexo2d_fem.core.clusters`).
     mode
         Deformation ansatz and constitutive law. Defaults to
-        :func:`~pyflex2d_fem.harmonic.modes.sinusoidal_bending`.
+        :func:`~flexo2d_fem.harmonic.modes.sinusoidal_bending`.
     axis
         Ripple direction, 0 = x.
     n_periods
@@ -97,12 +97,12 @@ class FlexoCalculation:
     extrapolation_degree
         Degree of the polynomial used for the zero-deformation limit.
     min_snr, rel_floor
-        Resolvability thresholds, see :func:`~pyflex2d_fem.harmonic.extrapolate.resolvable_mask`.
+        Resolvability thresholds, see :func:`~flexo2d_fem.harmonic.extrapolate.resolvable_mask`.
     centroid_weights
         ``"mass"`` (default) or ``"uniform"``.
     dipole_origin
         ``"centroid"`` (default) or ``"cell"``; see
-        :func:`~pyflex2d_fem.harmonic.fields.build_fields`.
+        :func:`~flexo2d_fem.harmonic.fields.build_fields`.
     """
 
     series: ConfigSeries

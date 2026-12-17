@@ -3,11 +3,11 @@
 One module, so that there is one palette, one set of mark sizes and one idea
 of what a legend is: the figures are read as a set. The second half --
 :func:`plot_profiles` onwards -- is the per-result diagnostic panel that
-:mod:`~pyflex2d_fem.harmonic.pipeline` produces; the first half is the DFT comparison set.
-``flexo2d.plotting`` is the old name of the second half and still works.
+:mod:`~flexo2d_fem.harmonic.pipeline` produces; the first half is the DFT comparison set.
+``flexo2d_fem.core.plotting`` is the old name of the second half and still works.
 
 Separate from everything else because it is the only module that needs
-matplotlib: ``import flexo2d`` does not pull it in, and nothing here is
+matplotlib: ``import flexo2d_fem`` does not pull it in, and nothing here is
 imported by the physics. Each function takes plain arrays and returns a
 :class:`matplotlib.figure.Figure`, so the figures can be rebuilt from saved
 numbers without re-reading a CHGCAR.

@@ -27,7 +27,7 @@ result out for DFT relaxation, then read the relaxed geometries back.
 
 .. code-block:: python
 
-    from pyflex2d_fem.core.build import (read_poscar, prepare_sheet,
+    from flexo2d_fem.core.build import (read_poscar, prepare_sheet,
                                         planar_supercell, supercell,
                                         ripple_series)
 
@@ -438,9 +438,9 @@ def ripple_series(
     Returns
     -------
     ConfigSeries
-        Ready for :class:`~pyflex2d_fem.harmonic.FlexoCalculation`, or for
+        Ready for :class:`~flexo2d_fem.harmonic.FlexoCalculation`, or for
         writing out as DFT input with
-        :func:`pyflex2d_fem.core.io.write_poscar_series`.
+        :func:`flexo2d_fem.core.io.write_poscar_series`.
     """
     amplitudes = np.asarray(amplitudes, dtype=float)
     if amplitudes.ndim != 1 or len(amplitudes) == 0:

@@ -8,7 +8,7 @@ Run from the repository root::
 
 Equivalent command line::
 
-    python -m pyflex2d_fem.harmonic --npz data/mos2_ripple.npz --center Mo --shell S \
+    python -m flexo2d_fem.harmonic --npz data/mos2_ripple.npz --center Mo --shell S \
         --cutoff 0.30 --charge Mo=1.083 --charge S=-0.5415
 """
 
@@ -20,10 +20,10 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from pyflex2d_fem.core.charges import FixedCharges, TabulatedCharges, fourier_smooth, neutralize
-from pyflex2d_fem.core.clusters import NeighbourShell
-from pyflex2d_fem.core.io import read_npz
-from pyflex2d_fem.harmonic import FlexoCalculation, coefficient_table
+from flexo2d_fem.core.charges import FixedCharges, TabulatedCharges, fourier_smooth, neutralize
+from flexo2d_fem.core.clusters import NeighbourShell
+from flexo2d_fem.core.io import read_npz
+from flexo2d_fem.harmonic import FlexoCalculation, coefficient_table
 
 DATA = os.path.join(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
@@ -93,7 +93,7 @@ def main() -> int:
         print(f"wrote {args.csv}")
 
     if args.figure:
-        from pyflex2d_fem.harmonic.plots import summary_figure
+        from flexo2d_fem.harmonic.plots import summary_figure
 
         summary_figure(result, args.figure)
         print(f"wrote {args.figure}")
