@@ -31,8 +31,18 @@ IMPORT_NAME = NAME.replace("-", "_")
 
 
 def _normalise(text: str) -> str:
-    """Fold the spellings a name can legitimately take in different slots."""
-    return text.strip().lower().replace("_", "-")
+    """Fold the one spelling difference that is legitimate, and no other.
+
+    ``_`` folds to ``-`` because a hyphen cannot appear in a Python
+    identifier, so the import package has no choice but to differ there.
+
+    Case does **not** fold. It used to, and that hid a real drift: the GitHub
+    repository was briefly ``flexo2D-fem`` while all five other slots said
+    ``flexo2d-fem``, and because this function lowercased first, the guard
+    reported agreement. Case-insensitive comparison is right for *resolving* a
+    name -- GitHub does redirect -- and wrong for *checking* one.
+    """
+    return text.strip().replace("_", "-")
 
 
 def test_the_distribution_name_is_the_name():
@@ -91,7 +101,14 @@ def test_the_console_script_is_named_for_the_package():
 
 
 def test_the_git_remote_is_the_name():
-    """Skipped rather than failed where git or the remote is absent."""
+    """Skipped rather than failed where git or the remote is absent.
+
+    This reads the *local* remote URL. The name GitHub itself considers
+    canonical is a different thing and is only visible over the network, so no
+    test here can see it; what reveals a mismatch there is the
+    ``remote: This repository moved.`` notice git prints on push. Read that
+    line when it appears rather than assuming this test covers it.
+    """
     try:
         r = subprocess.run(["git", "remote", "get-url", "origin"], cwd=ROOT,
                            capture_output=True, text=True, timeout=20)
@@ -114,6 +131,10 @@ def test_this_file_would_notice_a_disagreement():
     """
     assert _normalise("pyFlex2D-FEM") != NAME
     assert _normalise("flexo2d") != NAME
+    # The one that actually got through: a single capital letter. If this
+    # folds onto NAME, every test above is blind to casing drift.
+    assert _normalise("flexo2D-fem") != NAME, (
+        "_normalise is case-insensitive again; it hid a real mismatch once")
     assert _normalise("flexo2d_fem") == NAME, (
         "the import spelling must fold onto the hyphenated one, or "
         "test_the_declared_packages_are_the_ones_on_disk cannot pass")
